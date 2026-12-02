@@ -1,0 +1,25 @@
+# Vivado generated directories
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.srcs/
+*.gen/
+.Xil/
+
+# Vivado log, journal, and temporary files
+*.jou
+*.log
+*.str
+vivado*.backup.jou
+vivado*.backup.log
+*.dmp
+*.zip
+*.bit
+*.bin
+*.ltx
+*.xsa
+
+# If using a TCL script workflow to recreate the project, ignore the project file too:
+# *.xpr
