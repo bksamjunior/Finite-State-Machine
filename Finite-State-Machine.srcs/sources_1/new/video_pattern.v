@@ -61,8 +61,8 @@ module video_pattern #(
     input  wire [H_bits-1 : 0] iCountH,
     input  wire [V_bits-1 : 0] iCountV,
     input wire [GRID_ROWS*GRID_COLS - 1 : 0] iGridState,   // if cell value is 1, the cell is alive. if 0, cell is dead
-    output wire [N_Row-1:0] iSelectedRow,
-    output wire [N_Col-1:0] iSelectedCol, // coordinate of the current selected cell by the cursor
+    input wire [N_Row-1:0] iSelectedRow,
+    input wire [N_Col-1:0] iSelectedCol, // coordinate of the current selected cell by the cursor
     output wire       oActive
 );
    

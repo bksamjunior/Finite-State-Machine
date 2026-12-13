@@ -1,0 +1,94 @@
+{
+  "schema": "xilinx.com:schema:json_instance:1.0",
+  "ip_inst": {
+    "xci_name": "Game_Of_Life_video_pattern_0_0",
+    "cell_name": "video_pattern_0",
+    "component_reference": "xilinx.com:module_ref:video_pattern:1.0",
+    "ip_revision": "1",
+    "gen_directory": "../../../../../../Finite-State-Machine.gen/sources_1/bd/Game_Of_Life/ip/Game_Of_Life_video_pattern_0_0",
+    "parameters": {
+      "component_parameters": {
+        "WIDTH": [ { "value": "640", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_FP": [ { "value": "16", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_PW": [ { "value": "96", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_BP": [ { "value": "48", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_TOT": [ { "value": "800", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "H_bits": [ { "value": "10", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "HEIGHT": [ { "value": "480", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "V_FP": [ { "value": "10", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "V_PW": [ { "value": "2", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "V_BP": [ { "value": "33", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "V_TOT": [ { "value": "525", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "V_bits": [ { "value": "10", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "GRID_COLS": [ { "value": "16", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "GRID_ROWS": [ { "value": "12", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "CELL_SIZE": [ { "value": "40", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "BORDER_WIDTH": [ { "value": "1", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "N_Col": [ { "value": "4", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "N_Row": [ { "value": "4", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "N_Cell": [ { "value": "6", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "Component_Name": [ { "value": "Game_Of_Life_video_pattern_0_0", "resolve_type": "user", "usage": "all" } ]
+      },
+      "model_parameters": {
+        "WIDTH": [ { "value": "640", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_FP": [ { "value": "16", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_PW": [ { "value": "96", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_BP": [ { "value": "48", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_TOT": [ { "value": "800", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "H_bits": [ { "value": "10", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "HEIGHT": [ { "value": "480", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "V_FP": [ { "value": "10", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "V_PW": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "V_BP": [ { "value": "33", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "V_TOT": [ { "value": "525", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "V_bits": [ { "value": "10", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "GRID_COLS": [ { "value": "16", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "GRID_ROWS": [ { "value": "12", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "CELL_SIZE": [ { "value": "40", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "BORDER_WIDTH": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "N_Col": [ { "value": "4", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "N_Row": [ { "value": "4", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "N_Cell": [ { "value": "6", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+      },
+      "project_parameters": {
+        "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
+        "BASE_BOARD_PART": [ { "value": "tul.com.tw:pynq-z2:part0:1.0", "resolve_type": "generated", "usage": "all" } ],
+        "BOARD_CONNECTIONS": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "DEVICE": [ { "value": "xc7z020", "resolve_type": "generated", "usage": "all" } ],
+        "PACKAGE": [ { "value": "clg400", "resolve_type": "generated", "usage": "all" } ],
+        "PREFHDL": [ { "value": "VERILOG", "resolve_type": "generated", "usage": "all" } ],
+        "SILICON_REVISION": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "SIMULATOR_LANGUAGE": [ { "value": "MIXED", "resolve_type": "generated", "usage": "all" } ],
+        "SPEEDGRADE": [ { "value": "-1", "resolve_type": "generated", "usage": "all" } ],
+        "STATIC_POWER": [ { "value": "", "resolve_type": "generated", "usage": "all" } ],
+        "TEMPERATURE_GRADE": [ { "value": "", "resolve_type": "generated", "usage": "all" } ]
+      },
+      "runtime_parameters": {
+        "IPCONTEXT": [ { "value": "IP_Integrator" } ],
+        "IPREVISION": [ { "value": "1" } ],
+        "MANAGED": [ { "value": "TRUE" } ],
+        "OUTPUTDIR": [ { "value": "../../../../../../Finite-State-Machine.gen/sources_1/bd/Game_Of_Life/ip/Game_Of_Life_video_pattern_0_0" } ],
+        "SELECTEDSIMMODEL": [ { "value": "" } ],
+        "SHAREDDIR": [ { "value": "../../ipshared" } ],
+        "SWVERSION": [ { "value": "2025.2.1" } ],
+        "SYNTHESISFLOW": [ { "value": "OOC_HIERARCHICAL" } ]
+      }
+    },
+    "boundary": {
+      "ports": {
+        "oRed": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "oGreen": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "oBlue": [ { "direction": "out", "size_left": "7", "size_right": "0" } ],
+        "iClk": [ { "direction": "in" } ],
+        "iRst": [ { "direction": "in" } ],
+        "iCountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iCountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
+        "iGridState": [ { "direction": "in", "size_left": "191", "size_right": "0" } ],
+        "iSelectedRow": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
+        "iSelectedCol": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
+        "oActive": [ { "direction": "out" } ]
+      }
+    }
+  },
+  "checksum": "f7c48b06"
+}

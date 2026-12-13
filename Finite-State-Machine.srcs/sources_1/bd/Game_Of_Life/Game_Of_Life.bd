@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x156F7F51F72A17E6",
+      "boundary_crc": "0x9D227109483B839B",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../Finite-State-Machine.gen/sources_1/bd/Game_Of_Life",
       "name": "Game_Of_Life",
@@ -14,7 +14,16 @@
       "video_timings_0": "",
       "rgb2dvi_0": "",
       "xlconcat_0": "",
-      "clk_wiz_0": ""
+      "clk_wiz_0": "",
+      "FSM_screen_0": "",
+      "Reset_0": "",
+      "Debounce_Switch_0": "",
+      "Debounce_Switch_1": "",
+      "Debounce_Switch_2": "",
+      "Debounce_Switch_3": "",
+      "Debounce_Switch_4": "",
+      "Debounce_Switch_5": "",
+      "video_pattern_0": ""
     },
     "ports": {
       "iClk": {
@@ -22,7 +31,7 @@
         "direction": "I",
         "parameters": {
           "CLK_DOMAIN": {
-            "value": "Game_Of_Life_clk_in1_0",
+            "value": "Game_Of_Life_iClk",
             "value_src": "default"
           },
           "FREQ_HZ": {
@@ -42,9 +51,6 @@
             "value_src": "default"
           }
         }
-      },
-      "iRst": {
-        "direction": "I"
       },
       "TMDS_Clk_n": {
         "type": "clk",
@@ -99,6 +105,36 @@
         "direction": "O",
         "left": "2",
         "right": "0"
+      },
+      "iSwitch0": {
+        "direction": "I"
+      },
+      "iSwitch1": {
+        "direction": "I"
+      },
+      "iPushRight": {
+        "direction": "I"
+      },
+      "iPushLeft": {
+        "direction": "I"
+      },
+      "iPushDown": {
+        "direction": "I"
+      },
+      "iPushUp": {
+        "direction": "I"
+      },
+      "oLEDLeft": {
+        "direction": "O"
+      },
+      "oLEDDown": {
+        "direction": "O"
+      },
+      "oLEDUp": {
+        "direction": "O"
+      },
+      "oLEDRight": {
+        "direction": "O"
       }
     },
     "components": {
@@ -251,33 +287,527 @@
             "value": "false"
           }
         }
+      },
+      "FSM_screen_0": {
+        "vlnv": "xilinx.com:module_ref:FSM_screen:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_FSM_screen_0_0",
+        "xci_path": "ip\\Game_Of_Life_FSM_screen_0_0\\Game_Of_Life_FSM_screen_0_0.xci",
+        "inst_hier_path": "FSM_screen_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "FSM_screen",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I"
+          },
+          "iPushUp": {
+            "direction": "I"
+          },
+          "iPushDown": {
+            "direction": "I"
+          },
+          "iPushLeft": {
+            "direction": "I"
+          },
+          "iPushRight": {
+            "direction": "I"
+          },
+          "iSwitch1": {
+            "direction": "I"
+          },
+          "iSwitch0": {
+            "direction": "I"
+          },
+          "oLEDUp": {
+            "direction": "O"
+          },
+          "oLEDDown": {
+            "direction": "O"
+          },
+          "oLEDLeft": {
+            "direction": "O"
+          },
+          "oLEDRight": {
+            "direction": "O"
+          },
+          "oGridState": {
+            "direction": "O",
+            "left": "191",
+            "right": "0"
+          },
+          "oSelectedRow": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          },
+          "oSelectedCol": {
+            "direction": "O",
+            "left": "3",
+            "right": "0"
+          }
+        }
+      },
+      "Reset_0": {
+        "vlnv": "xilinx.com:module_ref:Reset:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Reset_0_0",
+        "xci_path": "ip\\Game_Of_Life_Reset_0_0\\Game_Of_Life_Reset_0_0.xci",
+        "inst_hier_path": "Reset_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Reset",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "iPushLeft": {
+            "direction": "I"
+          },
+          "iPushRight": {
+            "direction": "I"
+          },
+          "oRst": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_0": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_0_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_0_0\\Game_Of_Life_Debounce_Switch_0_0.xci",
+        "inst_hier_path": "Debounce_Switch_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_1": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_1_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_1_0\\Game_Of_Life_Debounce_Switch_1_0.xci",
+        "inst_hier_path": "Debounce_Switch_1",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_2": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_2_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_2_0\\Game_Of_Life_Debounce_Switch_2_0.xci",
+        "inst_hier_path": "Debounce_Switch_2",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_3": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_3_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_3_0\\Game_Of_Life_Debounce_Switch_3_0.xci",
+        "inst_hier_path": "Debounce_Switch_3",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_4": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_4_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_4_0\\Game_Of_Life_Debounce_Switch_4_0.xci",
+        "inst_hier_path": "Debounce_Switch_4",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "Debounce_Switch_5": {
+        "vlnv": "xilinx.com:module_ref:Debounce_Switch:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_Debounce_Switch_5_0",
+        "xci_path": "ip\\Game_Of_Life_Debounce_Switch_5_0\\Game_Of_Life_Debounce_Switch_5_0.xci",
+        "inst_hier_path": "Debounce_Switch_5",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "Debounce_Switch",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "i_Clk": {
+            "type": "clk",
+            "direction": "I",
+            "parameters": {
+              "CLK_DOMAIN": {
+                "value": "Game_Of_Life_iClk",
+                "value_src": "default_prop"
+              }
+            }
+          },
+          "i_Switch": {
+            "direction": "I"
+          },
+          "o_Switch": {
+            "direction": "O"
+          }
+        }
+      },
+      "video_pattern_0": {
+        "vlnv": "xilinx.com:module_ref:video_pattern:1.0",
+        "ip_revision": "1",
+        "xci_name": "Game_Of_Life_video_pattern_0_0",
+        "xci_path": "ip\\Game_Of_Life_video_pattern_0_0\\Game_Of_Life_video_pattern_0_0.xci",
+        "inst_hier_path": "video_pattern_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "video_pattern",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "oRed": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oGreen": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "oBlue": {
+            "direction": "O",
+            "left": "7",
+            "right": "0"
+          },
+          "iClk": {
+            "direction": "I",
+            "parameters": {
+              "FREQ_HZ": {
+                "value": "25000000",
+                "value_src": "ip_prop"
+              },
+              "PHASE": {
+                "value": "0.0",
+                "value_src": "ip_prop"
+              },
+              "CLK_DOMAIN": {
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
+              }
+            }
+          },
+          "iRst": {
+            "direction": "I"
+          },
+          "iCountH": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iCountV": {
+            "direction": "I",
+            "left": "9",
+            "right": "0"
+          },
+          "iGridState": {
+            "direction": "I",
+            "left": "191",
+            "right": "0"
+          },
+          "iSelectedRow": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "iSelectedCol": {
+            "direction": "I",
+            "left": "3",
+            "right": "0"
+          },
+          "oActive": {
+            "direction": "O"
+          }
+        }
       }
     },
     "nets": {
-      "Net": {
+      "Debounce_Switch_0_o_Switch": {
         "ports": [
-          "iRst",
+          "Debounce_Switch_0/o_Switch",
+          "FSM_screen_0/iPushDown"
+        ]
+      },
+      "Debounce_Switch_1_o_Switch": {
+        "ports": [
+          "Debounce_Switch_1/o_Switch",
+          "FSM_screen_0/iPushLeft",
+          "Reset_0/iPushLeft"
+        ]
+      },
+      "Debounce_Switch_2_o_Switch": {
+        "ports": [
+          "Debounce_Switch_2/o_Switch",
+          "FSM_screen_0/iPushRight",
+          "Reset_0/iPushRight"
+        ]
+      },
+      "Debounce_Switch_3_o_Switch": {
+        "ports": [
+          "Debounce_Switch_3/o_Switch",
+          "FSM_screen_0/iSwitch1"
+        ]
+      },
+      "Debounce_Switch_4_o_Switch": {
+        "ports": [
+          "Debounce_Switch_4/o_Switch",
+          "FSM_screen_0/iPushUp"
+        ]
+      },
+      "Debounce_Switch_5_o_Switch": {
+        "ports": [
+          "Debounce_Switch_5/o_Switch",
+          "FSM_screen_0/iSwitch0"
+        ]
+      },
+      "FSM_screen_0_oGridState": {
+        "ports": [
+          "FSM_screen_0/oGridState",
+          "video_pattern_0/iGridState"
+        ]
+      },
+      "FSM_screen_0_oLEDDown": {
+        "ports": [
+          "FSM_screen_0/oLEDDown",
+          "oLEDDown"
+        ]
+      },
+      "FSM_screen_0_oLEDLeft": {
+        "ports": [
+          "FSM_screen_0/oLEDLeft",
+          "oLEDLeft"
+        ]
+      },
+      "FSM_screen_0_oLEDRight": {
+        "ports": [
+          "FSM_screen_0/oLEDRight",
+          "oLEDRight"
+        ]
+      },
+      "FSM_screen_0_oLEDUp": {
+        "ports": [
+          "FSM_screen_0/oLEDUp",
+          "oLEDUp"
+        ]
+      },
+      "FSM_screen_0_oSelectedCol": {
+        "ports": [
+          "FSM_screen_0/oSelectedCol",
+          "video_pattern_0/iSelectedCol"
+        ]
+      },
+      "FSM_screen_0_oSelectedRow": {
+        "ports": [
+          "FSM_screen_0/oSelectedRow",
+          "video_pattern_0/iSelectedRow"
+        ]
+      },
+      "Reset_0_oRst": {
+        "ports": [
+          "Reset_0/oRst",
+          "video_timings_0/iRst",
+          "FSM_screen_0/iRst",
           "rgb2dvi_0/aRst",
-          "video_timings_0/iRst"
+          "video_pattern_0/iRst"
         ]
       },
       "clk_in1_0_1": {
         "ports": [
           "iClk",
-          "clk_wiz_0/clk_in1"
+          "clk_wiz_0/clk_in1",
+          "Debounce_Switch_4/i_Clk",
+          "Debounce_Switch_0/i_Clk",
+          "Debounce_Switch_5/i_Clk",
+          "Debounce_Switch_3/i_Clk",
+          "Debounce_Switch_2/i_Clk",
+          "Debounce_Switch_1/i_Clk"
         ]
       },
       "clk_wiz_0_clk_25": {
         "ports": [
           "clk_wiz_0/clk_25",
           "rgb2dvi_0/PixelClk",
-          "video_timings_0/iClk"
+          "video_timings_0/iClk",
+          "FSM_screen_0/iClk",
+          "video_pattern_0/iClk"
         ]
       },
       "clk_wiz_0_clk_250": {
         "ports": [
           "clk_wiz_0/clk_250",
           "rgb2dvi_0/SerialClk"
+        ]
+      },
+      "i_Switch_0_1": {
+        "ports": [
+          "iSwitch0",
+          "Debounce_Switch_5/i_Switch"
+        ]
+      },
+      "i_Switch_1_1": {
+        "ports": [
+          "iSwitch1",
+          "Debounce_Switch_3/i_Switch"
+        ]
+      },
+      "i_Switch_2_1": {
+        "ports": [
+          "iPushRight",
+          "Debounce_Switch_2/i_Switch"
+        ]
+      },
+      "i_Switch_3_1": {
+        "ports": [
+          "iPushLeft",
+          "Debounce_Switch_1/i_Switch"
+        ]
+      },
+      "i_Switch_4_1": {
+        "ports": [
+          "iPushDown",
+          "Debounce_Switch_0/i_Switch"
+        ]
+      },
+      "i_Switch_5_1": {
+        "ports": [
+          "iPushUp",
+          "Debounce_Switch_4/i_Switch"
         ]
       },
       "rgb2dvi_0_TMDS_Clk_n": {
@@ -302,6 +832,42 @@
         "ports": [
           "rgb2dvi_0/TMDS_Data_p",
           "TMDS_Data_p"
+        ]
+      },
+      "video_pattern_0_oActive": {
+        "ports": [
+          "video_pattern_0/oActive",
+          "rgb2dvi_0/vid_pVDE"
+        ]
+      },
+      "video_pattern_0_oBlue": {
+        "ports": [
+          "video_pattern_0/oBlue",
+          "xlconcat_0/In1"
+        ]
+      },
+      "video_pattern_0_oGreen": {
+        "ports": [
+          "video_pattern_0/oGreen",
+          "xlconcat_0/In0"
+        ]
+      },
+      "video_pattern_0_oRed": {
+        "ports": [
+          "video_pattern_0/oRed",
+          "xlconcat_0/In2"
+        ]
+      },
+      "video_timings_0_oCountH": {
+        "ports": [
+          "video_timings_0/oCountH",
+          "video_pattern_0/iCountH"
+        ]
+      },
+      "video_timings_0_oCountV": {
+        "ports": [
+          "video_timings_0/oCountV",
+          "video_pattern_0/iCountV"
         ]
       },
       "video_timings_0_oHS": {
