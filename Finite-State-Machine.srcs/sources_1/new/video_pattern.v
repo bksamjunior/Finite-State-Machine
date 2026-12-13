@@ -61,6 +61,7 @@ module video_pattern #(
     input  wire [H_bits-1 : 0] iCountH,
     input  wire [V_bits-1 : 0] iCountV,
     input wire [GRID_ROWS*GRID_COLS - 1 : 0] iGridState,   // if cell value is 1, the cell is alive. if 0, cell is dead
+    input wire [GRID_ROWS*GRID_COLS - 1 : 0] iPrevGridState,
     input wire [N_Row-1:0] iSelectedRow,
     input wire [N_Col-1:0] iSelectedCol, // coordinate of the current selected cell by the cursor
     output wire       oActive
@@ -77,43 +78,38 @@ module video_pattern #(
     wire[N_Cell-1: 0] local_x = iCountH%CELL_SIZE; // this will be a number from 0 - 39
     wire[N_Cell-1:0] local_y = iCountV%CELL_SIZE; // this will be a number from 0 - 39
     
-    
-    
-    always @(posedge iClk) 
-    begin
-    if (local_x == 0|| local_x == CELL_SIZE-1 ||local_y == 0||local_y == CELL_SIZE-1)
-    begin 
-    oRed <= 8'h50;
-    oGreen <= 8'h50;
-    oBlue <= 8'h50;
-    Cell_Active_Area <= 1'b0; 
-    end         // Lighter dark gray
-    
-    else if (iGridState[row * GRID_COLS + col] == 1) // Marking cell alive
-    begin
-    oRed <= 8'h00; 
-    oGreen <= 8'hFF; 
-    oBlue <= 8'h00;
-    Cell_Active_Area <= 1'b1; 
-    end              // Green
-    
-    else if (col == iSelectedCol && row == iSelectedRow) // Showing cell is selected
-    begin
-    oRed <= 8'h00; 
-    oGreen <= 8'h00; 
-    oBlue <= 8'hFF;
-    Cell_Active_Area <= 1'b1; 
-    end //Blue
-    
-    
-    else
-    begin 
-    oRed <= 8'h24; 
-    oGreen <= 8'h24; 
-    oBlue <= 8'h24; 
-    Cell_Active_Area <= 1'b1; 
-    end         // dark gray
-    
+    //checks if the current pixel is on the outer border for our current  40x40 pixel cell
+    wire is_border = (local_x == 0 || local_x == CELL_SIZE-1 || local_y == 0 || local_y == CELL_SIZE-1);
+    //checks if the VGA beam is inside the cell and if the pixel is within 4 pixels of the cells right left top bottom edge
+    wire is_cursor = (col == iSelectedCol && row == iSelectedRow) &&
+                     (local_x < 4 || local_x >= CELL_SIZE-4 || local_y < 4 || local_y >= CELL_SIZE-4);
+    //checks if czll is alive(1) or dead(0) from the 1D index
+    wire is_alive  = iGridState[row * GRID_COLS + col];
+    //does the same thing as above bur for previous generation
+    wire was_alive = iPrevGridState[row * GRID_COLS + col];
+
+    always @(posedge iClk) begin
+        if (is_border) begin
+            // fraws the pixel grid lines in gray and marks the cell active area sa 0 sicne we are on a border
+            oRed <= 8'h50; oGreen <= 8'h50; oBlue <= 8'h50;
+            Cell_Active_Area <= 1'b0;
+            //draws the cursor box in bright blue
+        end else if (is_cursor) begin
+            oRed <= 8'h00; oGreen <= 8'h00; oBlue <= 8'hFF;
+            Cell_Active_Area <= 1'b1;
+        end else if (is_alive) begin
+            // Alive cell is green
+            oRed <= 8'h00; oGreen <= 8'hFF; oBlue <= 8'h00;
+            Cell_Active_Area <= 1'b1;
+        end else if (was_alive) begin
+            // A cell that just died is red( changed from 1 to 0)
+            oRed <= 8'hFF; oGreen <= 8'h00; oBlue <= 8'h00;
+            Cell_Active_Area <= 1'b1;
+        end else begin
+            // a cell that is dead and was dead previous generation remains grey
+            oRed <= 8'h24; oGreen <= 8'h24; oBlue <= 8'h24;
+            Cell_Active_Area <= 1'b1;
+        end
     end
     
     assign oActive = (iCountH < WIDTH && iCountV < HEIGHT) ? 1'b1 : 1'b0;

@@ -15,7 +15,8 @@
 // 
 // Revision:
 // Revision 0.01 - File Created
-// Additional Comments:
+// Additional Comments: Instantiated gol_logic inside along with the timer for how long a generation lasts -Burhan
+//Also 
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
@@ -54,6 +55,7 @@ module FSM_screen #(
     // Flattened 12 x 16 = 192-bit grid state (easy to pass to video_pattern in a Block Design)
     // Its like stacking each row in a chain ....[31:16][15:0]
     output reg [GRID_ROWS*GRID_COLS - 1 : 0] oGridState,
+    output reg [GRID_ROWS*GRID_COLS -1 :0] oPrevGridState,
     output wire [N_Row-1:0] oSelectedRow,
     output wire [N_Col-1:0] oSelectedCol
 );
@@ -169,7 +171,31 @@ module FSM_screen #(
   .iRst(iRst),
   .oMaxReached(oMoveTick)
   );
-  // 3.2 Define the value of wToggle_next
+  wire [GRID_ROWS*GRID_COLS -1 : 0] wNextGrid;
+  wire oGolTick;
+  reg rSwitch1_prev;
+  
+  //instantiated gol_logic
+  
+  gol_logic #(
+                .GRID_COLS(GRID_COLS),
+                .GRID_ROWS(GRID_ROWS)
+) gol_inst ( .iGridState(oGridState),
+            .oNextGridState(wNextGrid)
+            );
+  counter #(
+       .CLK_FREQ(25000000),
+       .LIMIT(12500000)
+   ) gol_timer_inst (
+       .iClk(iClk),
+       .iEn(iSwitch0),
+       .iRst(iRst),
+       .oMaxReached(oGolTick)
+   );
+            
+  
+  
+    // 3.2 Define the value of wToggle_next
   //  - in function of rFSM_current
   //    * when sInit, we reset the register
   //    * when sToggle, we toggle the register
@@ -256,13 +282,34 @@ module FSM_screen #(
       endcase
    end
    
+   
+   
    always @(posedge iClk) begin
-    if (iRst) begin
-        oGridState <= {GRID_ROWS*GRID_COLS{1'b0}}; // Clear entire grid on reset
-    end else if (rFSM_current == sAlive) begin
-        oGridState[r_Row_current * GRID_COLS + r_Col_current] <= 1'b1;
-    end
-end
+   //when reset is actice, wipes both the current and prev grids to 0 
+       if (iRst) begin
+           oGridState     <= {GRID_ROWS*GRID_COLS{1'b0}};
+           oPrevGridState <= {GRID_ROWS*GRID_COLS{1'b0}};
+           rSwitch1_prev  <= 1'b0;
+           
+           //on a normal, non-reset clock cycle, it saves the current state of iSwitch1 into rSwitch1_prev
+       end else begin
+           rSwitch1_prev <= iSwitch1;
+           //this checks if the run mode is enabled
+           if (iSwitch0 == 1'b1) begin
+           //after run mode is available, checks oGolTick, which is just a 0.5sec timer
+           //non blocking assignment used so both happen at the same time   
+               if (oGolTick) begin
+                   oPrevGridState <= oGridState;
+                   oGridState     <= wNextGrid;
+               end
+           end else begin
+               //starts edit mode and lets u turn indiviudal cells alive or dead
+               if (iSwitch1 == 1'b1 && rSwitch1_prev == 1'b0) begin
+                   oGridState[r_Row_current * GRID_COLS + r_Col_current] <= ~oGridState[r_Row_current * GRID_COLS + r_Col_current];
+               end
+           end
+       end
+   end
    //Wiring the current state to the output
    assign oSelectedRow = r_Row_current;
    assign oSelectedCol = r_Col_current;

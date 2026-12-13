@@ -356,6 +356,11 @@
             "left": "191",
             "right": "0"
           },
+          "oPrevGridState": {
+            "direction": "O",
+            "left": "191",
+            "right": "0"
+          },
           "oSelectedRow": {
             "direction": "O",
             "left": "3",
@@ -641,6 +646,11 @@
             "left": "191",
             "right": "0"
           },
+          "iPrevGridState": {
+            "direction": "I",
+            "left": "191",
+            "right": "0"
+          },
           "iSelectedRow": {
             "direction": "I",
             "left": "3",
@@ -667,15 +677,15 @@
       "Debounce_Switch_1_o_Switch": {
         "ports": [
           "Debounce_Switch_1/o_Switch",
-          "FSM_screen_0/iPushLeft",
-          "Reset_0/iPushLeft"
+          "Reset_0/iPushLeft",
+          "FSM_screen_0/iPushLeft"
         ]
       },
       "Debounce_Switch_2_o_Switch": {
         "ports": [
           "Debounce_Switch_2/o_Switch",
-          "FSM_screen_0/iPushRight",
-          "Reset_0/iPushRight"
+          "Reset_0/iPushRight",
+          "FSM_screen_0/iPushRight"
         ]
       },
       "Debounce_Switch_3_o_Switch": {
@@ -726,6 +736,12 @@
           "oLEDUp"
         ]
       },
+      "FSM_screen_0_oPrevGridState": {
+        "ports": [
+          "FSM_screen_0/oPrevGridState",
+          "video_pattern_0/iPrevGridState"
+        ]
+      },
       "FSM_screen_0_oSelectedCol": {
         "ports": [
           "FSM_screen_0/oSelectedCol",
@@ -742,8 +758,8 @@
         "ports": [
           "Reset_0/oRst",
           "video_timings_0/iRst",
-          "FSM_screen_0/iRst",
           "rgb2dvi_0/aRst",
+          "FSM_screen_0/iRst",
           "video_pattern_0/iRst"
         ]
       },

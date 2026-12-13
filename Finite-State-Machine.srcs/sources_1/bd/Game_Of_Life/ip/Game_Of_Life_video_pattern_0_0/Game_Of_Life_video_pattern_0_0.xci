@@ -84,11 +84,12 @@
         "iCountH": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iCountV": [ { "direction": "in", "size_left": "9", "size_right": "0" } ],
         "iGridState": [ { "direction": "in", "size_left": "191", "size_right": "0" } ],
+        "iPrevGridState": [ { "direction": "in", "size_left": "191", "size_right": "0" } ],
         "iSelectedRow": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
         "iSelectedCol": [ { "direction": "in", "size_left": "3", "size_right": "0" } ],
         "oActive": [ { "direction": "out" } ]
       }
     }
   },
-  "checksum": "f7c48b06"
+  "checksum": "ab059293"
 }
