@@ -164,7 +164,7 @@ module FSM_screen #(
   .oMaxReached(oMaxReached)
   );
   
-  counter #(.CLK_FREQ(1250000))
+  counter #(.CLK_FREQ(25000000))
   move_counter_inst(
   .iClk(iClk),
   .iEn(iEn), 
@@ -185,7 +185,7 @@ module FSM_screen #(
             );
   counter #(
        .CLK_FREQ(25000000),
-       .LIMIT(12500000)
+       .LIMIT(25000000)
    ) gol_timer_inst (
        .iClk(iClk),
        .iEn(iSwitch0),
@@ -307,6 +307,8 @@ module FSM_screen #(
                if (iSwitch1 == 1'b1 && rSwitch1_prev == 1'b0) begin
                    oGridState[r_Row_current * GRID_COLS + r_Col_current] <= ~oGridState[r_Row_current * GRID_COLS + r_Col_current];
                end
+               else 
+               oGridState[r_Row_current * GRID_COLS + r_Col_current] <= oGridState[r_Row_current * GRID_COLS + r_Col_current];
            end
        end
    end

@@ -356,11 +356,6 @@
             "left": "191",
             "right": "0"
           },
-          "oPrevGridState": {
-            "direction": "O",
-            "left": "191",
-            "right": "0"
-          },
           "oSelectedRow": {
             "direction": "O",
             "left": "3",
@@ -369,6 +364,11 @@
           "oSelectedCol": {
             "direction": "O",
             "left": "3",
+            "right": "0"
+          },
+          "oPrevGridState": {
+            "direction": "O",
+            "left": "191",
             "right": "0"
           }
         }
@@ -646,11 +646,6 @@
             "left": "191",
             "right": "0"
           },
-          "iPrevGridState": {
-            "direction": "I",
-            "left": "191",
-            "right": "0"
-          },
           "iSelectedRow": {
             "direction": "I",
             "left": "3",
@@ -663,6 +658,11 @@
           },
           "oActive": {
             "direction": "O"
+          },
+          "iPrevGridState": {
+            "direction": "I",
+            "left": "191",
+            "right": "0"
           }
         }
       }

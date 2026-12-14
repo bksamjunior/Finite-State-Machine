@@ -93,11 +93,11 @@
         "oLEDLeft": [ { "direction": "out" } ],
         "oLEDRight": [ { "direction": "out" } ],
         "oGridState": [ { "direction": "out", "size_left": "191", "size_right": "0" } ],
-        "oPrevGridState": [ { "direction": "out", "size_left": "191", "size_right": "0" } ],
         "oSelectedRow": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
-        "oSelectedCol": [ { "direction": "out", "size_left": "3", "size_right": "0" } ]
+        "oSelectedCol": [ { "direction": "out", "size_left": "3", "size_right": "0" } ],
+        "oPrevGridState": [ { "direction": "out", "size_left": "191", "size_right": "0" } ]
       }
     }
   },
-  "checksum": "29e4a045"
+  "checksum": "b7ecc64d"
 }
